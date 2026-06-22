@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.ready();
+  // Read action from URL and immediately send it back to the bot
+  const params = new URLSearchParams(window.location.search);
+  const action = params.get("action");
+  if (action) {
+    tg.sendData(action);
+  }
+  tg.close();
+</script>
+</body>
+</html>
